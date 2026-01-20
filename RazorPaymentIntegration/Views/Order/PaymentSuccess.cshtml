@@ -1,0 +1,126 @@
+﻿@model RazorPaymentIntegration.Models.OrderEntity
+
+@{
+    ViewData["Title"] = "Payment Successful";
+}
+
+<style>
+    body {
+        background: #f4f6f9;
+    }
+
+    .success-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .success-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 35px;
+        max-width: 520px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .success-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #28a745, #20c997);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        color: #fff;
+        font-size: 38px;
+    }
+
+    .amount {
+        font-size: 28px;
+        font-weight: bold;
+        color: #28a745;
+        margin: 10px 0;
+    }
+
+    .details {
+        margin-top: 25px;
+        text-align: left;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px dashed #ddd;
+        font-size: 15px;
+    }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+    .label {
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .value {
+        font-weight: 600;
+        color: #212529;
+    }
+
+    .btn-home {
+        margin-top: 25px;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="success-container">
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h2>Payment Successful</h2>
+        <p class="text-muted">
+            Thank you <strong>@Model.CustomerName</strong>, your payment was completed successfully.
+        </p>
+
+        <div class="amount">
+            ₹ @Model.TotalAmount
+        </div>
+
+        <div class="details">
+            <div class="detail-item">
+                <span class="label">Transaction ID</span>
+                <span class="value">@Model.TransactionId</span>
+            </div>
+
+            <div class="detail-item">
+                <span class="label">Order ID</span>
+                <span class="value">@Model.OrderId</span>
+            </div>
+
+            <div class="detail-item">
+                <span class="label">Email</span>
+                <span class="value">@Model.Email</span>
+            </div>
+
+            <div class="detail-item">
+                <span class="label">Mobile</span>
+                <span class="value">@Model.Mobile</span>
+            </div>
+        </div>
+
+        <a asp-controller="Home" asp-action="Index" class="btn btn-success btn-home">
+            Back to Home
+        </a>
+    </div>
+</div>
